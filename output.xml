@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.13.12 on win32)" generated="2026-02-12T12:38:14.619725" rpa="false" schemaversion="5">
+<suite id="s1" name="Loginvalidation" source="C:\Users\vidhy\PycharmProject\RobotTask20\tests\Loginvalidation.robot">
+<test id="s1-t1" name="To validate login with valid credentials" line="11">
+<kw name="Open Application" owner="Conftest" type="SETUP">
+<kw name="Start Browser" owner="SeleniumWrapper">
+<arg>${BROWSER}</arg>
+<arg>${QA_URL}</arg>
+<status status="PASS" start="2026-02-12T12:38:14.724186" elapsed="0.914817"/>
+</kw>
+<arg>${BROWSER}</arg>
+<arg>${QA_URL}</arg>
+<status status="PASS" start="2026-02-12T12:38:14.723890" elapsed="0.915246"/>
+</kw>
+<kw name="Login To Application using valid credentials" owner="steps_loginpage_execution">
+<kw name="Enter Username" owner="loginpage">
+<kw name="Enter Text" owner="SeleniumWrapper">
+<arg>id</arg>
+<arg>${usernameinput_id}</arg>
+<arg>${username}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.639878" elapsed="0.053272"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.639664" elapsed="0.053565"/>
+</kw>
+<kw name="Enter Password" owner="loginpage">
+<kw name="Enter Text" owner="SeleniumWrapper">
+<arg>id</arg>
+<arg>${passwordinput_id}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.693550" elapsed="0.038556"/>
+</kw>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.693351" elapsed="0.038828"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${loginbutton_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.732262" elapsed="0.012202"/>
+</kw>
+<kw name="Clicking On login Button" owner="loginpage">
+<kw name="Clicking Element" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${loginbutton_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.744778" elapsed="0.069194"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:15.744611" elapsed="0.069440"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumWrapper">
+<msg time="2026-02-12T12:38:15.814312" level="INFO">Waiting until page contains text: 'Products'</msg>
+<msg time="2026-02-12T12:38:15.819934" level="INFO">Text found successfully: Products</msg>
+<arg>Products</arg>
+<status status="PASS" start="2026-02-12T12:38:15.814200" elapsed="0.005837"/>
+</kw>
+<kw name="Verify Login Successful" owner="loginpage">
+<kw name="Wait Until Element Is Enabled" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${hamburger_menu_button_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.820597" elapsed="0.014425"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:15.820240" elapsed="0.014888"/>
+</kw>
+<kw name="Logout From Application" owner="loginpage">
+<kw name="Clicking Element" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${hamburger_menu_button_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.835963" elapsed="0.036696"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${logoutbutton_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.872823" elapsed="0.519451"/>
+</kw>
+<kw name="Clicking Element" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${logoutbutton_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:16.392384" elapsed="0.036752"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:15.835673" elapsed="0.593528"/>
+</kw>
+<kw name="Take Screenshot" owner="SeleniumWrapper">
+<msg time="2026-02-12T12:38:16.546983" level="INFO" html="true">&lt;width="384px" &gt;</msg>
+<status status="PASS" start="2026-02-12T12:38:16.429282" elapsed="0.117773"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<status status="PASS" start="2026-02-12T12:38:15.639351" elapsed="0.907751"/>
+</kw>
+<kw name="Close Application" owner="Conftest" type="TEARDOWN">
+<kw name="Close App" owner="SeleniumWrapper">
+<msg time="2026-02-12T12:38:18.666502" level="INFO">Browser closed successfully</msg>
+<status status="PASS" start="2026-02-12T12:38:16.547459" elapsed="2.119360"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:16.547291" elapsed="2.119730"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:14.723466" elapsed="3.943659"/>
+</test>
+<test id="s1-t2" name="To validate login with invalid credentials" line="14">
+<kw name="Open Application" owner="Conftest" type="SETUP">
+<kw name="Start Browser" owner="SeleniumWrapper">
+<arg>${BROWSER}</arg>
+<arg>${QA_URL}</arg>
+<status status="PASS" start="2026-02-12T12:38:18.669632" elapsed="0.818459"/>
+</kw>
+<arg>${BROWSER}</arg>
+<arg>${QA_URL}</arg>
+<status status="PASS" start="2026-02-12T12:38:18.668969" elapsed="0.819222"/>
+</kw>
+<kw name="Login To Application using invalid credentials" owner="steps_loginpage_execution">
+<kw name="Enter Username" owner="loginpage">
+<kw name="Enter Text" owner="SeleniumWrapper">
+<arg>id</arg>
+<arg>${usernameinput_id}</arg>
+<arg>${username}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.489346" elapsed="0.092250"/>
+</kw>
+<arg>${INVALID_USERNAME}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.488993" elapsed="0.092769"/>
+</kw>
+<kw name="Enter Password" owner="loginpage">
+<kw name="Enter Text" owner="SeleniumWrapper">
+<arg>id</arg>
+<arg>${passwordinput_id}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.582342" elapsed="0.037877"/>
+</kw>
+<arg>${INVALID_PASSWORD}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.581994" elapsed="0.038332"/>
+</kw>
+<kw name="Clicking On login Button" owner="loginpage">
+<kw name="Clicking Element" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${loginbutton_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.620735" elapsed="0.049644"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:19.620504" elapsed="0.050077"/>
+</kw>
+<kw name="Verify Login Failed Message" owner="loginpage">
+<kw name="Wait Until Element Is Enabled" owner="SeleniumWrapper">
+<arg>xpath</arg>
+<arg>${error_message_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.671462" elapsed="0.014235"/>
+</kw>
+<kw name="Get Text" owner="SeleniumWrapper">
+<msg time="2026-02-12T12:38:19.699398" level="INFO">${actual_text} = Epic sadface: Username and password do not match any user in this service</msg>
+<var>${actual_text}</var>
+<arg>xpath</arg>
+<arg>${error_message_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.685964" elapsed="0.013518"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual_text}</arg>
+<arg>${ERROR_MESSAGE_INVALID_LOGIN}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-02-12T12:38:19.699779" elapsed="0.000810"/>
+</kw>
+<arg>${error_message_xpath}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.670910" elapsed="0.029817"/>
+</kw>
+<kw name="Take Screenshot" owner="SeleniumWrapper">
+<msg time="2026-02-12T12:38:19.810263" level="INFO" html="true">&lt;width="384px" &gt;</msg>
+<status status="PASS" start="2026-02-12T12:38:19.700911" elapsed="0.109506"/>
+</kw>
+<arg>${INVALID_USERNAME}</arg>
+<arg>${INVALID_PASSWORD}</arg>
+<status status="PASS" start="2026-02-12T12:38:19.488452" elapsed="0.322084"/>
+</kw>
+<kw name="Close Application" owner="Conftest" type="TEARDOWN">
+<kw name="Close App" owner="SeleniumWrapper">
+<msg time="2026-02-12T12:38:21.964431" level="INFO">Browser closed successfully</msg>
+<status status="PASS" start="2026-02-12T12:38:19.811217" elapsed="2.153309"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:19.810963" elapsed="2.153620"/>
+</kw>
+<status status="PASS" start="2026-02-12T12:38:18.667927" elapsed="3.296693"/>
+</test>
+<doc>This is a test suite for validating the login functionality of the Robot Spare Bin Industries website</doc>
+<status status="PASS" start="2026-02-12T12:38:14.620871" elapsed="7.344147"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Loginvalidation" id="s1" pass="2" fail="0" skip="0">Loginvalidation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
