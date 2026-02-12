@@ -1,3 +1,5 @@
+import time
+
 from robot.api.deco import keyword
 from selenium import webdriver
 from selenium.common import NoSuchElementException, TimeoutException
@@ -65,6 +67,26 @@ class SeleniumWrapper():
         elif locator_type == "css":
             return self.driver.find_element(By.CSS_SELECTOR, locator_value)
 
+        elif locator_type == "class":
+            return self.driver.find_element(By.CLASS_NAME, locator_value)
+
+        else:
+            raise ValueError("Unsupported locator type")
+
+    def find_elements(self, locator_type, locator_value):
+
+        if locator_type == "id":
+            return self.driver.find_elements(By.ID, locator_value)
+
+        elif locator_type == "xpath":
+            return self.driver.find_elements(By.XPATH, locator_value)
+
+        elif locator_type == "css":
+            return self.driver.find_elements(By.CSS_SELECTOR, locator_value)
+
+        elif locator_type == "class":
+            return self.driver.find_elements(By.CLASS_NAME, locator_value)
+
         else:
             raise ValueError("Unsupported locator type")
 
@@ -128,6 +150,12 @@ class SeleniumWrapper():
 
         return text
 
+    @keyword("Get Cart Item Count")
+    def get_cart_item_count(self,locator_type,locator_value):
+
+        items = self.find_elements(locator_type, locator_value)
+        return len(items)
+
     @keyword('Switch To New Window')
     def switch_to_new_window(self):
 
@@ -136,5 +164,11 @@ class SeleniumWrapper():
 
     @keyword('Take Screenshot')
     def take_screenshot(self):
-        self.driver.save_screenshot('screenshot.png')
-        logger.info(f'<width="384px" >', html=True)
+        def take_screenshot(step_name="step", os=None):
+            screenshot_dir = os.path.join(os.getcwd(), "screenshots")
+            os.makedirs(screenshot_dir, exist_ok=True)
+
+            file_path = os.path.join(screenshot_dir, f"{step_name}_{int(time.time())}.png")
+            self.driver.save_screenshot(file_path)
+
+            logger.info(f'<img src="{file_path}" width="384px" >', html=True)
